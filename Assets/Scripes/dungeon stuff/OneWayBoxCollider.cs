@@ -57,7 +57,7 @@ public class OneWayBoxCollider : MonoBehaviour
         if (other.CompareTag("player") && Input.GetKey(KeyCode.S) && Input.GetKey(KeyCode.Space))
         {
             Physics.IgnoreCollision(collider, other, true);
-           //StartCoroutine(EnableCollisionAfterDelay(1f, other));
+           StartCoroutine(EnableCollisionAfterDelay(1f, other));
             
 
         }else if (other.CompareTag("player"))
@@ -112,9 +112,10 @@ public class OneWayBoxCollider : MonoBehaviour
     }
      private IEnumerator EnableCollisionAfterDelay(float delay,Collider other)
     {
-        // Wait for 0.5 seconds
+        penetrationDepthThreshold = 0.0f;
         yield return new WaitForSeconds(delay); // Wait for 0.5 seconds before re-enabling collision
-        Physics.IgnoreCollision(collider, other, true);
+        penetrationDepthThreshold = 0.1f;
+        
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
