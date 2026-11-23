@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class InitializePlayer : MonoBehaviour
 {
-   public Camera cam;
+   public Transform cam;
    public Animator anim;
     void Start()
     {
