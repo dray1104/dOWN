@@ -45,7 +45,16 @@ public class playermovement : MonoBehaviour
       
         Movement();
         Jump();
-
+        Debug.DrawLine(transform.position,transform.TransformDirection(Vector3.down) * 1.5f, Color.red);
+        if(IsGrounded() && Player.State == "airborne")
+        {
+            Player.State = "idle";
+            Player.PlayerAnim.SetInteger("Jumping", 0);
+        }else if(!IsGrounded() && Player.State == "idle")
+        {
+            Player.State = "airborne";
+            Player.PlayerAnim.SetInteger("Jumping", 1);
+        }
         if (health <= 0)
         {
             Destroy(gameObject);
@@ -97,7 +106,7 @@ public class playermovement : MonoBehaviour
     
     public bool IsGrounded()
     {
-        return Physics.Raycast(transform.position, Vector3.down, 3.5f);
+        return Physics.Raycast(transform.position, Vector3.down, 1.5f);
     }
 
    

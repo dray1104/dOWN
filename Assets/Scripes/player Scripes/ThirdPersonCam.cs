@@ -46,6 +46,10 @@ public class ThirdPersonCam : MonoBehaviour
 
         cam.position = focusPoint - camRotation * Vector3.forward * CameraDistance;
         cam.rotation = camRotation; 
+        if (Physics.Linecast(focusPoint, cam.position, out RaycastHit hit))
+        {
+            cam.position = hit.point;
+        }
     }
 
 }
