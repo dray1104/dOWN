@@ -1,3 +1,5 @@
+
+using System.Diagnostics.Tracing;
 using System.Numerics;
 using UnityEngine;
 using UnityEngine.UI;
@@ -140,8 +142,29 @@ int failsafe = 0;
         }
        
     }
+
+    private void GenerateBossRoom()
+    {
+        float MaxNumber = 0;
+        Vector2 FarthestRoom = Vector2.zero;
+
+        foreach(Room R in Level.Rooms)
+        {
+            if(Mathf.Abs(R.Location.x) >= MaxNumber)
+            {
+                MaxNumber = Mathf.Abs(R.Location.x);
+                FarthestRoom = R.Location;
+            }
+            else if (Mathf.Abs(R.Location.y) >= MaxNumber)
+            {
+                MaxNumber = Mathf.Abs(R.Location.y);
+                FarthestRoom = R.Location;
+            }
+        }
+        Debug.Log(FarthestRoom);
+    }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void Awake()
     {
         Level.DefaultRoomIcon = EmptyRoom;
         Level.BossRoomIcon = BRoom;
@@ -149,6 +172,10 @@ int failsafe = 0;
         Level.TreasureRoomIcon = TreasureRoom;
         Level.CurrentRoomIcon = CurrentRoom;
         Level.UnexploredRoomIcon = UnexploredRoom;
+    }
+    void Start()
+    {
+        
 
         Room StartRoom = new Room();
         StartRoom.Location = Vector2.zero;
@@ -212,6 +239,7 @@ int failsafe = 0;
                 }
             }
         }
+        GenerateBossRoom();
 
     }
 
